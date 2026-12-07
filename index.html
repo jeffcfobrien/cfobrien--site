@@ -116,6 +116,26 @@ a{color:var(--blue)}
 @keyframes rise{from{transform:scaleY(0)}}
 .line{stroke-dasharray:600;stroke-dashoffset:600;animation:trace 1.6s .5s ease-out forwards}
 @keyframes trace{to{stroke-dashoffset:0}}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.kpi em.dn{color:#FF8A7A}
+.cbody{min-height:190px;display:flex;flex-direction:column}.cbody>svg{margin-top:auto}
+.rows{display:grid;gap:12px;padding:8px 2px 6px;flex:1;align-content:space-evenly}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.track{height:14px;border-radius:7px;background:rgba(140,165,255,.1);overflow:hidden}
+.fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#2E4FB8,#7AA0FF);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.fill.g{background:linear-gradient(90deg,#1E8F62,#3DDC97)}
+@keyframes grow{from{transform:scaleX(0)}}
+.row b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dash-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
+.dash-f .sample{margin:0}
+.pager{display:flex;gap:2px}
+.pager button{width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.pager button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(140,165,255,.35);transition:width .3s,background .3s}
+.pager button[aria-current="true"]::before{width:22px;background:var(--green)}
 .sample{margin:10px 2px 0;font-size:12px;color:var(--muted)}
 @media(max-width:460px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{display:none}}
 </style>
@@ -123,7 +143,7 @@ a{color:var(--blue)}
   <div class="in">
     <div>
       <h1>Clear numbers. Smarter taxes. Better decisions.</h1>
-      <p class="sub">I’m Jeff O’Brien, a South Dakota CPA. I prepare your returns, run your numbers as a part-time CFO and build the dashboards that show you what’s really happening.</p>
+      <p class="sub">I’m Jeff O’Brien, a South Dakota CPA. I handle your tax returns, serve as your part-time CFO and build dashboards that show exactly how your business is doing.</p>
       <div class="cta">
         <a class="btn pri" href="#contact">Start a conversation</a>
         <a class="btn" href="#services">Explore services</a>
@@ -134,28 +154,13 @@ a{color:var(--blue)}
         <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>In person or fully remote</span>
       </div>
     </div>
-    <div class="dash" aria-label="Example business dashboard with sample data">
-      <div class="dash-h"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>&nbsp;Business overview</b><span class="mono">YTD</span></div>
-      <div class="kpis">
-        <div class="kpi"><span>Revenue</span><strong>$1.24M</strong><em>▲ 8.2%</em></div>
-        <div class="kpi"><span>Gross margin</span><strong>41.6%</strong><em>▲ 2.1 pts</em></div>
-        <div class="kpi"><span>Cash runway</span><strong>9.4 mo</strong><em>▲ 1.3 mo</em></div>
+    <div class="dash" id="dash" role="region" aria-roledescription="carousel" aria-label="Example dashboards with sample data">
+      <div class="dash-h"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b id="dashTitle">&nbsp;Business overview</b><span class="mono" id="dashPeriod">YTD</span></div>
+      <div class="slides" id="slides"></div>
+      <div class="dash-f">
+        <p class="sample">Sample dashboards with illustrative numbers. Yours are built from your own data.</p>
+        <div class="pager" id="pager" role="group" aria-label="Choose a dashboard"></div>
       </div>
-      <div class="chart">
-        <div class="chart-h"><span>Monthly gross profit</span><span class="mono">Jan – Dec</span></div>
-        <svg viewBox="0 0 480 170" aria-hidden="true">
-          <defs>
-            <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AA0FF"/><stop offset="1" stop-color="#2E4FB8"/></linearGradient>
-            <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity=".25"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient>
-          </defs>
-          <g stroke="rgba(140,165,255,.12)"><line x1="0" y1="40" x2="480" y2="40"/><line x1="0" y1="85" x2="480" y2="85"/><line x1="0" y1="130" x2="480" y2="130"/></g>
-          <g id="bars"></g>
-          <path d="M20 118 L60 112 L100 114 L140 100 L180 96 L220 88 L260 90 L300 74 L340 66 L380 58 L420 46 L460 34 L460 160 L20 160Z" fill="url(#gg)"/>
-          <path class="line" d="M20 118 L60 112 L100 114 L140 100 L180 96 L220 88 L260 90 L300 74 L340 66 L380 58 L420 46 L460 34" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="460" cy="34" r="5" fill="#3DDC97"/><circle cx="460" cy="34" r="11" fill="none" stroke="#3DDC97" stroke-opacity=".35"/>
-        </svg>
-      </div>
-      <p class="sample">Sample dashboard with illustrative numbers. Yours is built from your own data.</p>
     </div>
   </div>
 </section>
@@ -321,11 +326,74 @@ a{color:var(--blue)}
 <script>
 {
   const y=document.getElementById('yr');if(y)y.textContent=String(new Date().getFullYear());
-  const g=document.getElementById('bars');
-  if(g){
-    const v=[52,58,55,66,70,76,74,86,92,98,108,118];
-    g.innerHTML=v.map((h,i)=>`<rect class="bar" x="${8+i*40}" y="${160-h}" width="24" height="${h}" rx="4" fill="url(#gb)" style="animation-delay:${i*45}ms"/>`).join('');
+  const D=[
+    {t:'Business overview',p:'YTD',k:[['Revenue','$1.24M','▲ 8.2%'],['Gross margin','41.6%','▲ 2.1 pts'],['Cash runway','9.4 mo','▲ 1.3 mo']],
+     c:'Monthly gross profit',cp:'Jan – Dec',type:'barline',v:[52,58,55,66,70,76,74,86,92,98,108,118]},
+    {t:'Cash flow',p:'Last 12 months',k:[['Cash on hand','$386K','▲ 11%'],['Days to collect','34 days','▼ 6 days'],['Net cash flow','+$42K','▲ this month']],
+     c:'Ending cash balance',cp:'Jan – Dec',type:'area',v:[210,224,218,236,252,248,270,288,301,322,349,386]},
+    {t:'Profitability',p:'YTD',k:[['Net profit','$148K','▲ 14%'],['Net margin','11.9%','▲ 1.4 pts'],['Overhead','29.7%','▼ 1.8 pts']],
+     c:'Gross margin by revenue line',cp:'YTD',type:'rows',v:[['Recurring services',61],['Consulting',52],['Projects',38],['Product sales',27]]},
+    {t:'Tax planning',p:'Tax year 2026',k:[['Est. tax due','$48.2K','on track'],['Paid to date','$36.1K','75% of total'],['Effective rate','21.4%','▼ 2.3 pts']],
+     c:'Quarterly estimates',cp:'Paid vs. planned',type:'grouped',v:[[12,12],[12,12],[12.1,12],[0,12.1]]}
+  ];
+  const slidesEl=document.getElementById('slides'),pager=document.getElementById('pager'),dash=document.getElementById('dash');
+  const titleEl=document.getElementById('dashTitle'),periodEl=document.getElementById('dashPeriod');
+  const grid='<g stroke="rgba(140,165,255,.12)"><line x1="0" y1="40" x2="480" y2="40"/><line x1="0" y1="85" x2="480" y2="85"/><line x1="0" y1="130" x2="480" y2="130"/></g>';
+  const defs='<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AA0FF"/><stop offset="1" stop-color="#2E4FB8"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity=".28"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient></defs>';
+  function chart(d){
+    if(d.type==='rows'){
+      return '<div class="rows">'+d.v.map(([n,pc],i)=>`<div class="row"><span>${n}</span><div class="track"><div class="fill${i===0?' g':''}" style="width:${pc}%;animation-delay:${i*90}ms"></div></div><b>${pc}%</b></div>`).join('')+'</div>';
+    }
+    let body='';
+    if(d.type==='barline'){
+      const v=d.v,max=130;
+      body+=v.map((h,i)=>`<rect class="bar" x="${8+i*40}" y="${160-h}" width="24" height="${h}" rx="4" fill="url(#gb)" style="animation-delay:${i*45}ms"/>`).join('');
+      const pts=v.map((h,i)=>`${20+i*40} ${160-h-14+(i%3===2?4:0)}`);
+      body+=`<path d="M${pts.join(' L')} L460 160 L20 160Z" fill="url(#gg)"/><path class="line" d="M${pts.join(' L')}" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const last=pts[pts.length-1].split(' ');
+      body+=`<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#3DDC97"/>`;
+    }else if(d.type==='area'){
+      const v=d.v,lo=180,hi=400,y=x=>150-(x-lo)/(hi-lo)*130;
+      const pts=v.map((x,i)=>`${20+i*40} ${y(x).toFixed(1)}`);
+      body+=`<path d="M${pts.join(' L')} L460 160 L20 160Z" fill="url(#gg)"/><path class="line" d="M${pts.join(' L')}" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      body+=v.map((x,i)=>`<circle cx="${20+i*40}" cy="${y(x).toFixed(1)}" r="${i===v.length-1?5:2.5}" fill="${i===v.length-1?'#3DDC97':'#7AA0FF'}"/>`).join('');
+    }else if(d.type==='grouped'){
+      const sc=9;
+      d.v.forEach(([paid,plan],i)=>{
+        const x=40+i*110;
+        body+=`<rect class="bar" x="${x}" y="${160-plan*sc}" width="34" height="${plan*sc}" rx="4" fill="rgba(140,165,255,.22)" style="animation-delay:${i*80}ms"/>`;
+        if(paid>0)body+=`<rect class="bar" x="${x+40}" y="${160-paid*sc}" width="34" height="${paid*sc}" rx="4" fill="#3DDC97" style="animation-delay:${i*80+40}ms"/>`;
+        else body+=`<rect x="${x+40}" y="${160-plan*sc}" width="34" height="${plan*sc}" rx="4" fill="none" stroke="#3DDC97" stroke-dasharray="4 4" stroke-opacity=".6"/>`;
+        body+=`<text x="${x+37}" y="${160-plan*sc-8}" text-anchor="middle" fill="#97A3C8" font-size="13" font-family="Geist,sans-serif">Q${i+1}</text>`;
+      });
+    }
+    return `<svg viewBox="0 0 480 170" aria-hidden="true">${defs}${grid}${body}</svg>`+(d.type==='grouped'?'<div class="legend"><span><i style="background:rgba(140,165,255,.45)"></i>Planned</span><span><i style="background:#3DDC97"></i>Paid</span></div>':'');
   }
+  function slideHTML(d){
+    return `<div class="kpis">${d.k.map(([n,v,c,dn])=>`<div class="kpi"><span>${n}</span><strong>${v}</strong><em${dn?' class="dn"':''}>${c}</em></div>`).join('')}</div>
+      <div class="chart"><div class="chart-h"><span>${d.c}</span><span class="mono">${d.cp}</span></div><div class="cbody"></div></div>`;
+  }
+  slidesEl.innerHTML=D.map((d,i)=>`<div class="slide" aria-roledescription="slide" aria-label="${i+1} of ${D.length}: ${d.t}">${slideHTML(d)}</div>`).join('');
+  pager.innerHTML=D.map((d,i)=>`<button type="button" aria-label="Show ${d.t} dashboard"></button>`).join('');
+  const slides=[...slidesEl.children],btns=[...pager.children];
+  let cur=-1,timer=null,paused=false;
+  const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){
+    if(i===cur)return;cur=i;
+    slides.forEach((el,j)=>{el.classList.toggle('on',j===i);el.setAttribute('aria-hidden',j===i?'false':'true');});
+    btns.forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));
+    slides[i].querySelector('.cbody').innerHTML=chart(D[i]);
+    titleEl.textContent=' '+D[i].t;periodEl.textContent=D[i].p;
+  }
+  function start(){clearInterval(timer);if(!still&&!paused)timer=setInterval(()=>show((cur+1)%D.length),5000);}
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{show(i);start();}));
+  dash.addEventListener('mouseenter',()=>{paused=true;clearInterval(timer);});
+  dash.addEventListener('mouseleave',()=>{paused=false;start();});
+  dash.addEventListener('focusin',()=>{paused=true;clearInterval(timer);});
+  dash.addEventListener('focusout',()=>{paused=false;start();});
+  dash.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show((cur+1)%D.length);}else if(e.key==='ArrowLeft'){show((cur-1+D.length)%D.length);}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else start();});
+  show(0);start();
 }
 </script>
 </body>
